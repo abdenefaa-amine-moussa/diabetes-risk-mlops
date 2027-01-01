@@ -28,3 +28,7 @@ API : http://localhost:8000 (docs : /docs) — MLflow : http://localhost:5000
 ## Image GHCR
 
     docker run -p 8000:8000 ghcr.io/abdenefaa-amine-moussa/diabetes-risk-mlops:latest
+
+## Jenkins
+
+Un push sur GitHub declenche le pipeline Jenkins par webhook.
