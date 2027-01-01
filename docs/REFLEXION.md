@@ -1,8 +1,13 @@
 # Réflexion sur les essais
 
-A compléter par les deux membres après l'entraînement.
-
-1. Quel modèle a le meilleur F1 en validation croisée ? Et le meilleur recall ?
-2. Pourquoi le recall est-il important ici, et quel est le coût des faux positifs ?
-3. Pourquoi les zéros de Glucose, BMI, etc. sont-ils traités comme manquants ?
-4. Limites du dataset.
+1. Meilleur F1 en validation croisée : Random Forest (0,684), retenu comme modèle.
+   Meilleur recall : Decision Tree (0,790 en validation croisée, 0,833 sur le test).
+2. Le recall mesure la part des cas positifs détectés. Un faux négatif est un risque
+   non signalé. Les faux positifs entraînent des examens et une inquiétude inutiles :
+   la precision du Random Forest sur le test est de 0,609. Nous retenons le F1,
+   qui équilibre precision et recall.
+3. Un zéro de Glucose, BloodPressure, SkinThickness, Insulin ou BMI représente ici
+   une mesure manquante. Il est remplacé par la médiane, calculée dans le pipeline
+   sur les seules données d'entraînement, pour éviter la fuite de données.
+4. Limites : 768 observations, uniquement des femmes Pima de 21 ans et plus.
+   Le modèle ne se généralise pas à toute la population et ne pose pas de diagnostic.
