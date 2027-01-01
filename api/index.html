@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risque de diabète</title>
+<style>body{font-family:sans-serif;max-width:26rem;margin:2rem auto;padding:0 1rem}label{display:flex;justify-content:space-between;margin:.4rem 0}input{width:8rem}</style>
+<h1>Risque de diabète</h1><p>Estimation statistique, pas un diagnostic médical.</p>
+<form id="f"></form><p id="r"></p>
+<script>
+const v={Pregnancies:2,Glucose:145,BloodPressure:85,SkinThickness:20,Insulin:0,BMI:32.5,DiabetesPedigreeFunction:0.5,Age:45};
+f.innerHTML=Object.entries(v).map(([k,x])=>`<label>${k}<input name="${k}" type="number" step="any" value="${x}" required></label>`).join('')+'<button>Predict</button>';
+f.onsubmit=async e=>{e.preventDefault();
+const body=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,Number(x)]));
+const res=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const d=await res.json();
+r.textContent=res.ok?`Classe ${d.prediction} — probabilité estimée ${(d.probability*100).toFixed(1)} %`:'Saisie invalide';};
+</script></html>
