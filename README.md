@@ -24,3 +24,7 @@ API : http://localhost:8000 (docs : /docs) — MLflow : http://localhost:5000
 |---|---|
 | Étudiant A | projet-git, projet-modele, projet-mlflow, projet-jenkins, projet-k8s |
 | Étudiant B | projet-api, projet-docker, projet-cicd |
+
+## Image GHCR
+
+    docker run -p 8000:8000 ghcr.io/abdenefaa-amine-moussa/diabetes-risk-mlops:latest
