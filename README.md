@@ -32,3 +32,5 @@ API : http://localhost:8000 (docs : /docs) — MLflow : http://localhost:5000
 ## Jenkins
 
 Un push sur GitHub declenche le pipeline Jenkins par webhook.
+
+Démonstration de la chaîne CI/CD.
